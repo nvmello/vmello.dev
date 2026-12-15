@@ -45,7 +45,7 @@ const Sidebar = () => {
       <div className="space-y-10">
         <div className="space-y-4">
           <div className={`w-fit cursor-pointer ${colorScheme.logo} ${colorScheme.hover}`} onClick={changeTheme}>
-            <NvmLogo className="h-14 w-auto" />
+            <NvmLogo className="h-9 w-auto" />
           </div>
           <div>
             <p className={`font-heading text-2xl font-medium ${colorScheme.title}`}>Nick Morello</p>

@@ -75,7 +75,7 @@ const Navbar = () => {
               className={`${colorScheme.logo} ${colorScheme.hover}`}
               onClick={changeTheme}
             >
-              <NvmLogo className="h-10 w-auto" />
+              <NvmLogo className="h-7 w-auto" />
             </div>
           </div>
           <MyMarquee />
