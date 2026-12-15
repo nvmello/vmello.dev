@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useColorContext } from "../../context/ColorContext";
 import MyIcon from "../util/MyIcon";
 import iconMap from "../util/IconMap";
-import { faDumbbell } from "@fortawesome/free-solid-svg-icons";
+import Icon from "../util/Icon";
 import { faStrava } from "@fortawesome/free-brands-svg-icons";
 
 /**
@@ -332,8 +332,8 @@ function WorkoutData() {
           ${colorScheme.pillError}
         `}
         >
-          <FontAwesomeIcon
-            icon={faDumbbell}
+          <Icon
+            name="dumbbell"
             className="text-xl transition-opacity duration-300"
             style={{
               color: color,
@@ -362,7 +362,7 @@ function WorkoutData() {
         >
           <div className="animate-spin">
             <MyIcon
-              icon="fa-solid fa-spinner"
+              icon="spinner"
               size={`text-xs ${colorScheme.title}`}
             />
           </div>
@@ -391,9 +391,9 @@ function WorkoutData() {
           ${colorScheme.pill}
         `}
         >
-          <FontAwesomeIcon
-            icon={faDumbbell}
-            className="text-xs flex-shrink-0"
+          <Icon
+            name="dumbbell"
+            className="text-base flex-shrink-0"
             style={{
               color: color,
             }}
@@ -431,7 +431,7 @@ function WorkoutData() {
               aria-label="No workouts today"
               style={{ color: color, fontSize: "1.05rem", lineHeight: 1 }}
             >
-              🥔
+              <Icon name="rest" className="text-lg" />
             </span>
           )}
         </div>

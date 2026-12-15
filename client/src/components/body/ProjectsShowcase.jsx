@@ -1,35 +1,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useColorContext } from "../../context/ColorContext";
+import Icon from "../util/Icon";
 import MyIcon from "../util/MyIcon";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { faGithub, faAppStoreIos } from "@fortawesome/free-brands-svg-icons";
 import { loadAllProjects } from "../../utils/projectParser";
 import { gsap } from "gsap";
-
-const MOBILE_BREAKPOINT = 768;
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(
-    () => window.innerWidth < MOBILE_BREAKPOINT
-  );
-
-  useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
-    const handler = (e) => setIsMobile(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
-  }, []);
-
-  return isMobile;
-};
 
 export const ProjectsShowcase = () => {
   const { colorScheme } = useColorContext();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [expandedIndex, setExpandedIndex] = useState(null);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     try {
@@ -51,7 +34,7 @@ export const ProjectsShowcase = () => {
       <div className="flex items-center justify-center py-12">
         <div className={`text-center ${colorScheme.text}`}>
           <div className="animate-spin mb-2">
-            <MyIcon icon="fa-solid fa-spinner" size="text-2xl" />
+            <MyIcon icon="spinner" size="text-2xl" />
           </div>
           <p>Loading projects...</p>
         </div>
@@ -60,13 +43,12 @@ export const ProjectsShowcase = () => {
   }
 
   return (
-    <div className="grid gap-8 md:gap-6 lg:gap-8">
+    <div className="grid gap-5">
       {projects.map((project, index) => (
         <ProjectCard
           key={project.filename || project.title}
           project={project}
           index={index}
-          isMobile={isMobile}
           isExpanded={expandedIndex === index}
           onToggle={() => handleToggle(index)}
         />
@@ -88,8 +70,8 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
         <ul className={`text-sm ${colorScheme.text} space-y-1`}>
           {project.featureList.map((feature, i) => (
             <li key={i} className="flex items-start">
-              <FontAwesomeIcon
-                icon={faCheck}
+              <Icon
+                name="check"
                 className="text-xs mr-2 mt-1 shrink-0"
                 style={{ color: accentColor }}
               />
@@ -99,33 +81,14 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
         </ul>
       </div>
     )}
+  </div>
+);
 
-    {/* Duration for experience items */}
-    {project.type === "experience" && project.duration && (
-      <div>
-        <h4 className={`text-sm font-semibold ${colorScheme.title} mb-1`}>
-          Duration:
-        </h4>
-        <p className={`text-sm ${colorScheme.text}`}>{project.duration}</p>
-      </div>
-    )}
-
-    {/* Company for experience items */}
-    {project.type === "experience" && project.company && (
-      <div>
-        <h4 className={`text-sm font-semibold ${colorScheme.title} mb-1`}>
-          Company:
-        </h4>
-        <p className={`text-sm ${colorScheme.text}`}>{project.company}</p>
-      </div>
-    )}
-
+const ProjectCardSummary = ({ project, colorScheme }) => (
+  <div className="space-y-3">
     {/* Tech Stack */}
     {project.techStack && project.techStack.length > 0 && (
       <div>
-        <h4 className={`text-sm font-semibold ${colorScheme.title} mb-2`}>
-          Tech Stack:
-        </h4>
         <div className="flex flex-wrap gap-2">
           {project.techStack.map((tech) => (
             <span
@@ -150,7 +113,7 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
             onClick={(e) => e.stopPropagation()}
             className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${colorScheme.linkBtn}`}
           >
-            <MyIcon icon="fa-brands fa-github" size="text-xs" />
+            <FontAwesomeIcon icon={faGithub} />
             <span>Code</span>
           </a>
         )}
@@ -162,7 +125,7 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
             onClick={(e) => e.stopPropagation()}
             className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${colorScheme.linkBtn}`}
           >
-            <MyIcon icon="fa-solid fa-external-link" size="text-xs" />
+            <MyIcon icon="external" size="text-xs" />
             <span>Live Demo</span>
           </a>
         )}
@@ -174,7 +137,7 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
             onClick={(e) => e.stopPropagation()}
             className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${colorScheme.linkBtn}`}
           >
-            <MyIcon icon="fa-solid fa-external-link" size="text-xs" />
+            <MyIcon icon="external" size="text-xs" />
             <span>Website</span>
           </a>
         )}
@@ -186,7 +149,7 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
             onClick={(e) => e.stopPropagation()}
             className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200 ${colorScheme.linkBtn}`}
           >
-            <MyIcon icon="fa-brands fa-app-store-ios" size="text-xs" />
+            <FontAwesomeIcon icon={faAppStoreIos} />
             <span>App Store</span>
           </a>
         )}
@@ -195,23 +158,18 @@ const ProjectCardDetails = ({ project, colorScheme, accentColor }) => (
   </div>
 );
 
-const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
+const ProjectCard = ({ project, index, isExpanded, onToggle }) => {
   const { colorScheme } = useColorContext();
   const accentColor = colorScheme.accent.replace("text-[", "").replace("]", "");
   const cardRef = useRef(null);
   const detailsRef = useRef(null);
   const chevronRef = useRef(null);
 
-  const hasDetails =
-    (project.featureList && project.featureList.length > 0) ||
-    (project.type === "experience" && project.duration) ||
-    (project.type === "experience" && project.company) ||
-    (project.techStack && project.techStack.length > 0) ||
-    (project.linkList && Object.keys(project.linkList).length > 0);
+  const hasDetails = project.featureList?.length > 0;
 
-  // GSAP accordion animation — mobile only
+  // GSAP accordion animation
   useEffect(() => {
-    if (!isMobile || !detailsRef.current) return;
+    if (!detailsRef.current) return;
 
     if (isExpanded) {
       gsap.set(detailsRef.current, { display: "block" });
@@ -225,7 +183,7 @@ const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
           ease: "power2.out",
           onComplete: () => {
             const card = cardRef.current;
-            if (!card) return;
+            if (!card || window.innerWidth >= 768) return;
             const NAV_OFFSET = 80; // fixed navbar (h-16) + breathing room
             const rect = card.getBoundingClientRect();
             if (rect.height <= window.innerHeight - NAV_OFFSET) {
@@ -254,27 +212,16 @@ const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
         },
       });
     }
-  }, [isExpanded, isMobile]);
+  }, [isExpanded]);
 
   useEffect(() => {
-    if (!isMobile || !chevronRef.current) return;
+    if (!chevronRef.current) return;
     gsap.to(chevronRef.current, {
       rotation: isExpanded ? 180 : 0,
       duration: 0.3,
       ease: "power2.inOut",
     });
-  }, [isExpanded, isMobile]);
-
-  // When switching from mobile to desktop, reset the GSAP state
-  useEffect(() => {
-    if (!isMobile && detailsRef.current) {
-      gsap.set(detailsRef.current, {
-        height: "auto",
-        opacity: 1,
-        display: "block",
-      });
-    }
-  }, [isMobile]);
+  }, [isExpanded]);
 
   return (
     <motion.div
@@ -283,23 +230,19 @@ const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className={`
-        relative rounded-xl border-2 p-4 sm:p-6 transition-[border-color,box-shadow] duration-300
+        relative rounded-xl border-2 p-5 sm:p-6 transition-[border-color,box-shadow] duration-300
         ${colorScheme.border} ${colorScheme.borderHover} ${colorScheme.bgSubtle}
-        ${colorScheme.hoverGlow} active:scale-[0.98]
+        ${colorScheme.hoverGlow}
         group
       `}
     >
       <div className="flex flex-col h-full">
-        {/* Header + Description (always visible) */}
-        <div
-          className={isMobile && hasDetails ? "cursor-pointer" : ""}
-          onClick={isMobile && hasDetails ? onToggle : undefined}
-        >
+        <div>
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center space-x-3">
               <div className={`p-2 rounded-lg ${colorScheme.accentBg}`}>
                 <MyIcon
-                  icon={project.icon || "fa-solid fa-code"}
+                  icon={project.icon || "code"}
                   size={`text-xl ${colorScheme.accentIcon}`}
                 />
               </div>
@@ -309,7 +252,7 @@ const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
                 >
                   {project.title}
                 </h3>
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-2 mt-1">
                   <span
                     className={`text-xs px-2 py-1 rounded-full font-medium ${colorScheme.accentBadge}`}
                   >
@@ -322,15 +265,14 @@ const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
                       Work Experience
                     </span>
                   )}
+                  {project.duration && (
+                    <span className={`text-xs ${colorScheme.text}`}>
+                      {project.duration}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
-
-            {isMobile && hasDetails && (
-              <div ref={chevronRef} className={`mt-1 ${colorScheme.text}`}>
-                <FontAwesomeIcon icon={faChevronDown} className="text-sm" />
-              </div>
-            )}
           </div>
 
           <p className={`${colorScheme.text} mb-4 leading-relaxed`}>
@@ -338,30 +280,34 @@ const ProjectCard = ({ project, index, isMobile, isExpanded, onToggle }) => {
           </p>
         </div>
 
-        {/* Details — collapsible on mobile, always visible on desktop */}
+        <ProjectCardSummary project={project} colorScheme={colorScheme} />
+
         {hasDetails && (
           <>
-            {/* Mobile: GSAP-animated accordion */}
-            {isMobile ? (
-              <div
-                ref={detailsRef}
-                className="overflow-hidden"
-                style={{ height: 0, opacity: 0, display: "none" }}
-              >
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-expanded={isExpanded}
+              className={`mt-4 !p-0 w-fit flex items-center gap-1.5 !text-xs font-mono ${colorScheme.text} ${colorScheme.hover}`}
+            >
+              {isExpanded ? "Less" : "Details"}
+              <span ref={chevronRef} className="inline-flex">
+                <Icon name="chevron" className="text-sm" />
+              </span>
+            </button>
+            <div
+              ref={detailsRef}
+              className="overflow-hidden"
+              style={{ height: 0, opacity: 0, display: "none" }}
+            >
+              <div className="pt-4">
                 <ProjectCardDetails
                   project={project}
                   colorScheme={colorScheme}
                   accentColor={accentColor}
                 />
               </div>
-            ) : (
-              /* Desktop: always shown */
-              <ProjectCardDetails
-                project={project}
-                colorScheme={colorScheme}
-                accentColor={accentColor}
-              />
-            )}
+            </div>
           </>
         )}
       </div>

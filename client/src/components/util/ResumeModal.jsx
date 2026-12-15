@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useColorContext } from "../../context/ColorContext";
+import Icon from "./Icon";
 
 const RESUME_PATH = "/morelloResume.pdf";
 
@@ -73,7 +74,7 @@ function ResumeModal({ isOpen, onClose }) {
                     download="morelloResume.pdf"
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-all duration-300 ${colorScheme.linkBtn}`}
                   >
-                    <i className="fa-solid fa-arrow-down-to-line" />
+                    <Icon name="download" />
                     Download
                   </a>
                   <button
@@ -84,7 +85,7 @@ function ResumeModal({ isOpen, onClose }) {
                         : "text-gray-400 hover:text-gray-700 hover:bg-gray-100"
                     }`}
                   >
-                    <i className="fa-solid fa-xmark text-sm" />
+                    <Icon name="close" className="text-base" />
                   </button>
                 </div>
               </div>

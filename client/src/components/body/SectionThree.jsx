@@ -5,7 +5,7 @@ function SectionThree() {
   return (
     <>
       <SectionHeader
-        icon="fa-duotone fa-regular fa-chart-network"
+        icon="connect"
         title="Let's Connect"
       >
         {/* <SlideTabsExample /> */}

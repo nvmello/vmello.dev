@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
 import { useColorContext } from "../../context/ColorContext";
+import Icon from "./Icon";
 
 const MyIcon = ({
   icon,
@@ -24,13 +25,7 @@ const MyIcon = ({
     ${className}
   `.trim();
 
-  // Icon styles including hover state
-  const iconClasses = `
-    ${icon} 
-    ${size}
-    transition-colors 
-    duration-300
-  `.trim();
+  const iconClasses = `${size} transition-colors duration-300`;
 
   const Element = link ? "a" : "span";
 
@@ -45,16 +40,10 @@ const MyIcon = ({
         color: isHovered
           ? colorScheme.duotonePresets?.hoverPrimary || "#FFFFFF"
           : colorScheme.duotonePresets?.primary || colorScheme.text,
-        "--fa-primary-color": isHovered
-          ? colorScheme.duotonePresets?.hoverPrimary
-          : colorScheme.duotonePresets?.primary,
-        "--fa-secondary-color": isHovered
-          ? colorScheme.duotonePresets?.hoverSecondary
-          : colorScheme.duotonePresets?.secondary,
       }}
       {...props}
     >
-      <i className={iconClasses} />
+      <Icon name={icon} className={iconClasses} />
     </Element>
   );
 };

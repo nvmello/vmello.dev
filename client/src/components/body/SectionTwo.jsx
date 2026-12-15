@@ -5,7 +5,7 @@ function SectionTwo() {
   return (
     <>
       <SectionHeader
-        icon="fa-duotone fa-solid fa-display-code"
+        icon="projects"
         title="Projects"
       />
       <SectionContent>

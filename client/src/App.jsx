@@ -4,60 +4,34 @@ import Footer from "./components/body/Footer";
 import SectionOne from "./components/body/SectionOne";
 import SectionTwo from "./components/body/SectionTwo";
 import SectionThree from "./components/body/SectionThree";
-import SectionFour from "./components/body/SectionFour";
-import { Section } from "./components/util/layout-components";
+import Sidebar from "./components/nav/Sidebar";
+import useMediaQuery from "./components/util/useMediaQuery";
 import { useColorContext } from "./context/ColorContext";
-import { ReactLenis, useLenis } from "lenis/react";
+import { ReactLenis } from "lenis/react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
-const SectionDivider = () => {
-  const { colorScheme } = useColorContext();
-  return (
-    <div className="py-4 sm:py-6">
-      <div className={`h-px bg-gradient-to-r ${colorScheme.divider}`} />
-    </div>
-  );
-};
-
 function App() {
   const { colorScheme } = useColorContext();
-
-  const lenis = useLenis(({ scroll }) => {
-    // called every scroll
-  });
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   return (
     <ReactLenis root>
       <div className={`${colorScheme.bg} min-h-screen flex-grow`}>
-        <Navbar />
-        <div className="container mx-auto">
-          <div className="mt-16" />
-          <SectionDivider />
-          <div id="about">
-            <section className="min-h-[35vh]">
-              <Section>
-                <SectionOne />
-              </Section>
+        {!isDesktop && <Navbar />}
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+          {isDesktop && <Sidebar />}
+          <main className="pt-24 pb-16 lg:pt-12 space-y-16 lg:space-y-24">
+            <section id="about">
+              <SectionOne />
             </section>
-          </div>
-          <SectionDivider />
-          <div id="projects">
-            <section className="min-h-[35vh]">
-              <Section>
-                <SectionTwo />
-              </Section>
+            <section id="projects">
+              <SectionTwo />
             </section>
-          </div>
-          <SectionDivider />
-          <div id="connect">
-            <section className="min-h-[20vh] sm:min-h-[35vh]">
-              <Section>
-                <SectionThree />
-              </Section>
+            <section id="connect">
+              <SectionThree />
             </section>
-          </div>
-          <SectionDivider />
+          </main>
         </div>
         <div className={colorScheme.bg}>
           <Footer />

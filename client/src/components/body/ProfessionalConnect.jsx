@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useColorContext } from "../../context/ColorContext";
+import Icon from "../util/Icon";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import MyIcon from "../util/MyIcon";
 
 export const ProfessionalConnect = () => {
@@ -23,7 +23,7 @@ export const ProfessionalConnect = () => {
     },
     {
       account: "Email",
-      icon: faEnvelope,
+      icon: "mail",
       link: "mailto:nicholas@vmello.dev",
       description: "Get In Touch"
     }
@@ -92,7 +92,11 @@ const ProfessionalCard = ({ icon, link, label, description, index }) => {
               : colorScheme.duotonePresets?.secondary,
           }}
         >
-          <FontAwesomeIcon icon={icon} className="text-xl sm:text-3xl" />
+          {icon === "mail" ? (
+            <Icon name="mail" className="text-xl sm:text-3xl" />
+          ) : (
+            <FontAwesomeIcon icon={icon} className="text-xl sm:text-3xl" />
+          )}
         </div>
 
         <div>

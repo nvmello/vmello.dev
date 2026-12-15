@@ -41,4 +41,4 @@ Solo Developer
 
 ## Icon
 
-fa-solid fa-square-parking
+parking

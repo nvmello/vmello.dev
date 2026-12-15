@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo, memo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeadphones } from "@fortawesome/free-solid-svg-icons";
 import { faSpotify, faApple } from "@fortawesome/free-brands-svg-icons";
 import { useColorContext } from "../../context/ColorContext";
+import Icon from "../util/Icon";
 
 /**
  * MusicHistory Component
@@ -237,8 +237,8 @@ const MusicHistory = () => {
           showLogos ? "" : "show"
         }`}
       >
-        <FontAwesomeIcon
-          icon={faHeadphones}
+        <Icon
+          name="headphones"
           className="text-xl flex-shrink-0"
           style={{ color }}
         />

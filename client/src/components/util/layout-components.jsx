@@ -3,18 +3,6 @@ import PropTypes from "prop-types";
 import { useColorContext } from "../../context/ColorContext";
 import MyIcon from "./MyIcon";
 
-export const Section = ({ children }) => {
-  return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6">
-      {children}
-    </div>
-  );
-};
-
-Section.propTypes = {
-  children: PropTypes.node.isRequired,
-};
-
 export const SectionHeader = ({ icon, title, size = "text-xl", children }) => {
   const { colorScheme } = useColorContext();
   return (
@@ -46,7 +34,7 @@ export const SectionContent = ({ children }) => {
   const { colorScheme } = useColorContext();
   return (
     <div
-      className={`${colorScheme.text} mx-4 sm:mx-8 md:mx-10 my-6 sm:my-8 text-base sm:text-lg space-y-3 sm:space-y-5 overflow-visible break-words`}
+      className={`${colorScheme.text} mt-6 text-base sm:text-lg space-y-3 sm:space-y-5 overflow-visible break-words`}
       style={{ lineHeight: '1.7' }}
     >
       {children}
