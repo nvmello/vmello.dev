@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useColorContext } from "../../context/ColorContext";
+import Icon from "../util/Icon";
 import MyIcon from "../util/MyIcon";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { loadAllProjects } from "../../utils/projectParser";
 
 export const WorkExperienceShowcase = () => {
@@ -28,7 +28,7 @@ export const WorkExperienceShowcase = () => {
       <div className="flex items-center justify-center py-12">
         <div className={`text-center ${colorScheme.text}`}>
           <div className="animate-spin mb-2">
-            <MyIcon icon="fa-solid fa-spinner" size="text-2xl" />
+            <MyIcon icon="spinner" size="text-2xl" />
           </div>
           <p>Loading work experience...</p>
         </div>
@@ -70,7 +70,7 @@ const ExperienceCard = ({ experience, index }) => {
           <div className="flex items-center space-x-3">
             <div className={`p-2 rounded-lg ${colorScheme.accentBg}`}>
               <MyIcon
-                icon={experience.icon || "fa-solid fa-briefcase"}
+                icon={experience.icon || "briefcase"}
                 size={`text-xl ${colorScheme.accentIcon}`}
               />
             </div>
@@ -105,8 +105,8 @@ const ExperienceCard = ({ experience, index }) => {
             <ul className={`text-sm ${colorScheme.text} space-y-1`}>
               {experience.featureList.map((feature, i) => (
                 <li key={i} className="flex items-start">
-                  <FontAwesomeIcon
-                    icon={faCheck}
+                  <Icon
+                    name="check"
                     className="text-xs mr-2 mt-1 shrink-0"
                     style={{ color: accentColor }}
                   />

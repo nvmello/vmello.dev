@@ -51,6 +51,7 @@ import {
   IconYoga,
 } from "@tabler/icons-react";
 import { BoxingGlove, Hockey, Racquet, Sword } from "@phosphor-icons/react";
+import Icon from "./Icon";
 
 // Workout activity icons. Free, self-hosted (Tabler + Phosphor, both MIT) so
 // nothing here depends on the FontAwesome kit. Color is inherited from the
@@ -60,15 +61,7 @@ const SIZE = 20;
 // Tabler icons take a numeric `stroke` (width); Phosphor inherit currentColor.
 const t = (Icon) => <Icon size={SIZE} stroke={1.75} />;
 const p = (Icon) => <Icon size={SIZE} />;
-const emoji = (glyph, label) => (
-  <span
-    role="img"
-    aria-label={label}
-    style={{ fontSize: "1.05rem", lineHeight: 1 }}
-  >
-    {glyph}
-  </span>
-);
+const custom = (name) => <Icon name={name} className="text-xl" />;
 
 const iconMap = {
   Pickleball: p(Racquet),
@@ -85,7 +78,7 @@ const iconMap = {
   "Cross Training": t(IconBarbell),
   Curling: t(IconCurling),
   Cycling: t(IconBike),
-  Dance: emoji("💃", "Dance"),
+  Dance: custom("dance"),
   Elliptical: t(IconRun),
   "Equestrian Sports": t(IconHorse),
   Fencing: p(Sword),
@@ -97,7 +90,7 @@ const iconMap = {
   Hiking: t(IconTrekking),
   Hockey: p(Hockey),
   Hunting: t(IconDeer),
-  Lacrosse: emoji("🥍", "Lacrosse"),
+  Lacrosse: custom("lacrosse"),
   "Martial Arts": t(IconKarate),
   "Mind and Body": t(IconBrain),
   "Paddle Sports": t(IconKayak),

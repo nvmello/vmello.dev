@@ -33,7 +33,6 @@ const HamburgerIcon = ({ isOpen, colorScheme }) => (
 const mobileLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "#connect", label: "Connect" },
 ];
 
 const Navbar = () => {
@@ -83,14 +82,11 @@ const Navbar = () => {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
-            <MyIcon link="#about" icon="fa-duotone fa-solid fa-user" />
+            <MyIcon link="#about" aria-label="About" icon="user" />
             <MyIcon
               link="#projects"
-              icon="fa-duotone fa-solid fa-display-code"
-            />
-            <MyIcon
-              link="#connect"
-              icon="fa-duotone fa-regular fa-chart-network"
+              aria-label="Projects"
+              icon="projects"
             />
           </div>
 

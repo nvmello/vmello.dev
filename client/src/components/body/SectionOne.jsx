@@ -3,6 +3,8 @@ import { SectionHeader, SectionContent } from "../util/layout-components";
 import { useColorContext } from "../../context/ColorContext";
 import ResumeModal from "../util/ResumeModal";
 import AsuPitchfork from "../util/AsuPitchfork";
+import Icon from "../util/Icon";
+import SocialLinks from "../util/SocialLinks";
 
 const tags = [
   "AI",
@@ -18,7 +20,7 @@ function SectionOne() {
 
   return (
     <>
-      <SectionHeader icon="fa-duotone fa-solid fa-user" title="About me" />
+      <SectionHeader icon="user" title="About me" />
       <SectionContent>
         <p className={`${colorScheme.title} text-lg sm:text-xl font-medium leading-relaxed`}>
           I'm Nick. A software engineer focused on turning ideas into
@@ -47,13 +49,16 @@ function SectionOne() {
             </span>
           ))}
         </div>
-        <button
-          onClick={() => setResumeOpen(true)}
-          className={`inline-flex items-center gap-2 mt-4 px-4 py-2 text-sm font-medium rounded-md border transition-all duration-300 w-fit ${colorScheme.linkBtn}`}
-        >
-          <i className="fa-solid fa-arrow-down-to-line text-xs" />
-          Resume
-        </button>
+        <div className="flex flex-wrap items-center gap-6 pt-2">
+          <button
+            onClick={() => setResumeOpen(true)}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md border transition-all duration-300 w-fit ${colorScheme.linkBtn}`}
+          >
+            <Icon name="download" className="text-sm" />
+            Resume
+          </button>
+          <SocialLinks className="lg:hidden" />
+        </div>
         <ResumeModal
           isOpen={resumeOpen}
           onClose={() => setResumeOpen(false)}

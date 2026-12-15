@@ -43,4 +43,4 @@ Nextgear Capital
 
 ## Icon
 
-fa-solid fa-briefcase
+briefcase

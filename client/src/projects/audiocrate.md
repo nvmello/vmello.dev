@@ -43,4 +43,4 @@ Co-Founder, Lead Engineer
 
 ## Icon
 
-fa-solid fa-sliders
+sliders

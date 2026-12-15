@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useColorContext } from "../../context/ColorContext";
 import MyIcon from "../util/MyIcon";
 import iconMap from "../util/IconMap";
-import { faDumbbell } from "@fortawesome/free-solid-svg-icons";
+import Icon from "../util/Icon";
 import { faStrava } from "@fortawesome/free-brands-svg-icons";
 
 /**
@@ -322,33 +322,8 @@ function WorkoutData() {
   // Determine if logos should be visible (hover for desktop, isMobileOpen for mobile)
   const showLogos = isHovered || isMobileOpen;
 
-  // Show error state if any errors occurred
-  if (error) {
-    return (
-      <div className="flex items-center space-x-2 text-sm">
-        <div
-          className={`
-          flex items-center space-x-2 px-3 py-1 rounded-full
-          ${colorScheme.pillError}
-        `}
-        >
-          <FontAwesomeIcon
-            icon={faDumbbell}
-            className="text-xl transition-opacity duration-300"
-            style={{
-              color: color,
-              opacity: isHovered ? 0 : 1,
-            }}
-          />
-          <span
-            className={`${colorScheme.errorText} font-medium text-xs`}
-          >
-            API Error
-          </span>
-        </div>
-      </div>
-    );
-  }
+  // An outage hides the widget instead of announcing itself
+  if (error) return null;
 
   // Show loading state during initial data fetch
   if (isLoading) {
@@ -362,7 +337,7 @@ function WorkoutData() {
         >
           <div className="animate-spin">
             <MyIcon
-              icon="fa-solid fa-spinner"
+              icon="spinner"
               size={`text-xs ${colorScheme.title}`}
             />
           </div>
@@ -391,9 +366,9 @@ function WorkoutData() {
           ${colorScheme.pill}
         `}
         >
-          <FontAwesomeIcon
-            icon={faDumbbell}
-            className="text-xs flex-shrink-0"
+          <Icon
+            name="dumbbell"
+            className="text-base flex-shrink-0"
             style={{
               color: color,
             }}
@@ -431,7 +406,7 @@ function WorkoutData() {
               aria-label="No workouts today"
               style={{ color: color, fontSize: "1.05rem", lineHeight: 1 }}
             >
-              🥔
+              <Icon name="rest" className="text-lg" />
             </span>
           )}
         </div>

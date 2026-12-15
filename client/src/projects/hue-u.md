@@ -46,4 +46,4 @@ Founder
 
 ## Icon
 
-fa-solid fa-palette
+palette
