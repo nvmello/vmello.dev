@@ -322,33 +322,8 @@ function WorkoutData() {
   // Determine if logos should be visible (hover for desktop, isMobileOpen for mobile)
   const showLogos = isHovered || isMobileOpen;
 
-  // Show error state if any errors occurred
-  if (error) {
-    return (
-      <div className="flex items-center space-x-2 text-sm">
-        <div
-          className={`
-          flex items-center space-x-2 px-3 py-1 rounded-full
-          ${colorScheme.pillError}
-        `}
-        >
-          <Icon
-            name="dumbbell"
-            className="text-xl transition-opacity duration-300"
-            style={{
-              color: color,
-              opacity: isHovered ? 0 : 1,
-            }}
-          />
-          <span
-            className={`${colorScheme.errorText} font-medium text-xs`}
-          >
-            API Error
-          </span>
-        </div>
-      </div>
-    );
-  }
+  // An outage hides the widget instead of announcing itself
+  if (error) return null;
 
   // Show loading state during initial data fetch
   if (isLoading) {

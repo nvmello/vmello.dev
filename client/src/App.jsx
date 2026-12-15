@@ -3,7 +3,6 @@ import Navbar from "./components/nav/Navbar";
 import Footer from "./components/body/Footer";
 import SectionOne from "./components/body/SectionOne";
 import SectionTwo from "./components/body/SectionTwo";
-import SectionThree from "./components/body/SectionThree";
 import Sidebar from "./components/nav/Sidebar";
 import useMediaQuery from "./components/util/useMediaQuery";
 import { useColorContext } from "./context/ColorContext";
@@ -27,9 +26,6 @@ function App() {
             </section>
             <section id="projects">
               <SectionTwo />
-            </section>
-            <section id="connect">
-              <SectionThree />
             </section>
           </main>
         </div>

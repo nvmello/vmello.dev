@@ -33,7 +33,6 @@ const HamburgerIcon = ({ isOpen, colorScheme }) => (
 const mobileLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "#connect", label: "Connect" },
 ];
 
 const Navbar = () => {
@@ -88,11 +87,6 @@ const Navbar = () => {
               link="#projects"
               aria-label="Projects"
               icon="projects"
-            />
-            <MyIcon
-              link="#connect"
-              aria-label="Connect"
-              icon="connect"
             />
           </div>
 

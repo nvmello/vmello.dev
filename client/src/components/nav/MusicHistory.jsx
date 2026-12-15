@@ -116,9 +116,7 @@ const MusicHistory = () => {
   // Memoize artist display to prevent recalculation
   const artistDisplay = useMemo(() => {
     if (isLoading) return <span style={{ color: titleColor }}>Loading...</span>;
-    if (error) return <span style={{ color: titleColor }}>{error}</span>;
-    if (!topArtist)
-      return <span style={{ color: titleColor }}>No listening data</span>;
+    if (!topArtist) return null;
 
     return (
       <>
@@ -128,7 +126,7 @@ const MusicHistory = () => {
         <span style={{ color: color }}>{topArtist.artist_name}</span>
       </>
     );
-  }, [topArtist, isLoading, error, color, titleColor]);
+  }, [topArtist, isLoading, color, titleColor]);
 
   // Generate platform URLs
   const spotifyUrl = useMemo(() => {
@@ -222,6 +220,9 @@ const MusicHistory = () => {
       document.head.appendChild(styleEl);
     }
   }, []);
+
+  // Nothing to show, or an outage: stay out of the way
+  if (error || (!isLoading && !topArtist)) return null;
 
   return (
     <div

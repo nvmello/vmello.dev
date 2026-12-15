@@ -13,10 +13,6 @@ export const ICONS = {
     '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4M9.5 8 7 10.5 9.5 13M14.5 8 17 10.5 14.5 13"/>',
     '<rect x="3" y="4" width="18" height="13" rx="2"/>',
   ),
-  connect: icon(
-    '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
-    '<circle cx="6" cy="12" r="2.5"/>',
-  ),
 
   // project cards
   briefcase: icon(

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { useColorContext } from "../../context/ColorContext";
 import Icon from "../util/Icon";
+import SocialLinks from "../util/SocialLinks";
 import NvmLogo from "./NvmLogo";
 import MusicHistory from "./MusicHistory";
 import WorkoutData from "./WorkoutData";
@@ -11,7 +10,6 @@ import WorkoutData from "./WorkoutData";
 const sections = [
   { id: "about", label: "About", icon: "user" },
   { id: "projects", label: "Projects", icon: "projects" },
-  { id: "connect", label: "Connect", icon: "connect" },
 ];
 
 // The section crossing the upper third of the viewport is the current one.
@@ -44,7 +42,7 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="sticky top-0 h-screen overflow-y-auto flex flex-col justify-between gap-8 py-12">
+    <aside className="sticky top-0 h-screen overflow-y-auto pl-4 -ml-4 flex flex-col justify-between gap-8 py-12">
       <div className="space-y-10">
         <div className="space-y-4">
           <div className={`w-fit cursor-pointer ${colorScheme.logo} ${colorScheme.hover}`} onClick={changeTheme}>
@@ -75,26 +73,16 @@ const Sidebar = () => {
 
         {/* live data */}
         <div className={`flex flex-col items-start gap-4 text-sm ${colorScheme.title}`}>
-          <div className="-mx-4">
+          <div className="-ml-4">
             <MusicHistory />
           </div>
-          <div className="-mx-3">
+          <div className="-ml-3">
             <WorkoutData />
           </div>
         </div>
       </div>
 
-      <div className={`flex items-center gap-5 text-xl ${colorScheme.text}`}>
-        <a href="https://github.com/nvmello" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={colorScheme.hover}>
-          <FontAwesomeIcon icon={faGithub} />
-        </a>
-        <a href="https://www.linkedin.com/in/nvmello/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={colorScheme.hover}>
-          <FontAwesomeIcon icon={faLinkedin} />
-        </a>
-        <a href="mailto:nicholas@vmello.dev" aria-label="Email" className={colorScheme.hover}>
-          <Icon name="mail" />
-        </a>
-      </div>
+      <SocialLinks />
     </aside>
   );
 };
