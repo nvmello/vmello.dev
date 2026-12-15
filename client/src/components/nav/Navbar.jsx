@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MyMarquee from "./MyMarquee";
-import NvmLogo from "./NvmLogo";
 import { useColorContext } from "../../context/ColorContext";
 import MyIcon from "../util/MyIcon";
 import { gsap } from "gsap";
@@ -37,7 +36,7 @@ const mobileLinks = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { colorScheme, changeTheme } = useColorContext();
+  const { colorScheme } = useColorContext();
 
   useEffect(() => {
     // Handle initial hash on page load
@@ -69,15 +68,6 @@ const Navbar = () => {
     >
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <div
-              className={`${colorScheme.logo} ${colorScheme.hover}`}
-              onClick={changeTheme}
-            >
-              <NvmLogo className="h-7 w-auto" />
-            </div>
-          </div>
           <MyMarquee />
 
           {/* Desktop Menu */}
