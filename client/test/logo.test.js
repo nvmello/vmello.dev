@@ -9,16 +9,17 @@ const logo = readFileSync(
   "utf8"
 );
 
-test("logo is the approved artwork traced as-is, with one themed accent shape", () => {
-  assert.match(logo, /data-logo-accent/);
-  assert.match(logo, /useColorContext/);
-  assert.doesNotMatch(logo, /Layer-1/);
+test("logo is a single-color line mark with no accent dot", () => {
+  assert.doesNotMatch(logo, /<circle/);
+  assert.doesNotMatch(logo, /useColorContext/);
 });
 
-test("logo is not rebuilt from reused or hand-drawn letter parts", () => {
-  assert.doesNotMatch(logo, /data-glyph|data-letter|Arch/);
+test("n, v and m are each drawn as their own path", () => {
+  for (const letter of ["n", "v", "m"]) {
+    assert.ok(logo.includes(`data-letter="${letter}"`), `missing ${letter}`);
+  }
 });
 
-test("logo fills follow the text color so it works in both themes", () => {
-  assert.match(logo, /fill="currentColor"/);
+test("logo strokes follow the text color so it works in both themes", () => {
+  assert.match(logo, /stroke="currentColor"/);
 });
