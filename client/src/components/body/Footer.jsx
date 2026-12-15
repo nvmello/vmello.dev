@@ -15,7 +15,7 @@ function Footer() {
           nicholas@vmello.dev
         </a>
         <p className={`${colorScheme.text} text-xs opacity-50`}>
-          &copy; 2024 vmello.dev
+          &copy; {new Date().getFullYear()} vmello.dev
         </p>
       </div>
     </footer>

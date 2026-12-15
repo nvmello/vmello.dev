@@ -3,31 +3,29 @@ import { useLenis } from "lenis/react";
 import { useColorContext } from "../../context/ColorContext";
 import Icon from "../util/Icon";
 import SocialLinks from "../util/SocialLinks";
-import NvmLogo from "./NvmLogo";
 import MusicHistory from "./MusicHistory";
 import WorkoutData from "./WorkoutData";
+import { pickActiveSection } from "../../utils/activeSection";
 
 const sections = [
   { id: "about", label: "About", icon: "user" },
   { id: "projects", label: "Projects", icon: "projects" },
 ];
 
-// The section crossing the upper third of the viewport is the current one.
+// The last section to reach the reading line near the top is the current one.
 const useActiveSection = () => {
   const [active, setActive] = useState(sections[0].id);
   useLenis(() => {
     const atEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
-    const current = sections.filter(
-      ({ id }) => document.getElementById(id)?.getBoundingClientRect().top < window.innerHeight / 3,
-    );
-    setActive(atEnd ? sections.at(-1).id : (current.at(-1) ?? sections[0]).id);
+    const tops = sections.map(({ id }) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity);
+    setActive(sections[pickActiveSection(tops, { atEnd })].id);
   });
   return active;
 };
 
 // Desktop left rail: identity, navigation and the live widgets.
 const Sidebar = () => {
-  const { colorScheme, changeTheme } = useColorContext();
+  const { colorScheme } = useColorContext();
   const active = useActiveSection();
   const lenis = useLenis();
 
@@ -44,14 +42,9 @@ const Sidebar = () => {
   return (
     <aside className="sticky top-0 h-screen overflow-y-auto pl-4 -ml-4 flex flex-col justify-between gap-8 py-12">
       <div className="space-y-10">
-        <div className="space-y-4">
-          <div className={`w-fit cursor-pointer ${colorScheme.logo} ${colorScheme.hover}`} onClick={changeTheme}>
-            <NvmLogo className="h-14 w-14" />
-          </div>
-          <div>
-            <p className={`font-heading text-2xl font-medium ${colorScheme.title}`}>Nick Morello</p>
-            <p className={`text-sm ${colorScheme.text}`}>Software Engineer</p>
-          </div>
+        <div>
+          <p className={`font-heading text-2xl font-medium ${colorScheme.title}`}>Nick Morello</p>
+          <p className={`text-sm ${colorScheme.text}`}>Software Engineer</p>
         </div>
 
         <nav className="space-y-1">

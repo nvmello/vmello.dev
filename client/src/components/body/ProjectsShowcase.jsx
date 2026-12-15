@@ -158,6 +158,13 @@ const ProjectCardSummary = ({ project, colorScheme }) => (
   </div>
 );
 
+// Status colors the dot only; the label stays neutral.
+const statusDot = (status = "") => {
+  if (/live|current/i.test(status)) return "bg-emerald-500";
+  if (/develop/i.test(status)) return "bg-amber-400";
+  return "bg-gray-500";
+};
+
 const ProjectCard = ({ project, index, isExpanded, onToggle }) => {
   const { colorScheme } = useColorContext();
   const accentColor = colorScheme.accent.replace("text-[", "").replace("]", "");
@@ -232,7 +239,6 @@ const ProjectCard = ({ project, index, isExpanded, onToggle }) => {
       className={`
         relative rounded-xl border-2 p-5 sm:p-6 transition-[border-color,box-shadow] duration-300
         ${colorScheme.border} ${colorScheme.borderHover} ${colorScheme.bgSubtle}
-        ${colorScheme.hoverGlow}
         group
       `}
     >
@@ -240,10 +246,10 @@ const ProjectCard = ({ project, index, isExpanded, onToggle }) => {
         <div>
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center space-x-3">
-              <div className={`p-2 rounded-lg ${colorScheme.accentBg}`}>
+              <div className={`p-2 rounded-lg border ${colorScheme.border}`}>
                 <MyIcon
                   icon={project.icon || "code"}
-                  size={`text-xl ${colorScheme.accentIcon}`}
+                  size={`text-xl ${colorScheme.title}`}
                 />
               </div>
               <div>
@@ -252,10 +258,14 @@ const ProjectCard = ({ project, index, isExpanded, onToggle }) => {
                 >
                   {project.title}
                 </h3>
-                <div className="flex flex-wrap items-center gap-2 mt-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
                   <span
-                    className={`text-xs px-2 py-1 rounded-full font-medium ${colorScheme.accentBadge}`}
+                    className={`flex items-center gap-1.5 text-xs font-medium ${colorScheme.text}`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 rounded-full ${statusDot(project.status)}`}
+                    />
                     {project.status}
                   </span>
                   {project.type === "experience" && (
@@ -265,12 +275,15 @@ const ProjectCard = ({ project, index, isExpanded, onToggle }) => {
                       Work Experience
                     </span>
                   )}
-                  {project.duration && (
-                    <span className={`text-xs ${colorScheme.text}`}>
-                      {project.duration}
-                    </span>
-                  )}
                 </div>
+                {project.duration && (
+                  <p
+                    data-testid="duration"
+                    className={`text-xs font-mono mt-1 ${colorScheme.text}`}
+                  >
+                    {project.duration}
+                  </p>
+                )}
               </div>
             </div>
           </div>
