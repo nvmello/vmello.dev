@@ -1,35 +1,44 @@
+import { useId } from "react";
 import PropTypes from "prop-types";
+import { useColorContext } from "../../context/ColorContext";
 
+// Hairline N-V-M mark. Strokes follow the text color; the single accent point
+// at the M's peak follows the theme accent (green in dark, sage in light).
+// Coordinates are traced from the 1024px source artwork.
 const NvmLogo = ({ className }) => {
+  const { colorScheme } = useColorContext();
+  const accent = colorScheme.accent.replace("text-[", "").replace("]", "");
+  const glow = useId();
+
   return (
     <svg
-      height="105.0mm"
-      strokeMiterlimit="10"
-      className={`fill-current ${className}`} // Apply dynamic class names here
-      version="1.1"
-      viewBox="0 0 419.58 297.675"
-      width="148.0mm"
-      xmlSpace="preserve"
+      viewBox="205 335 610 350"
+      className={`fill-current ${className}`}
       xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="NVM"
     >
-      <defs />
-      <g id="Layer-1">
-        <path
-          d="M156.02 266.904L156.02 162.951L209.79 258.72L263.371 162.275L264.315 268.425M177.717 139.964L211.865 199.969L244.505 138.78M155.265 127.117L208.469 29.2501L264.315 128.808"
-          fill="none"
-          stroke="currentColor" // Use currentColor to reference the text color
-          opacity="1"
-          strokeLinecap="butt"
-          strokeLinejoin="round"
-          strokeWidth="15.8627"
-        />
-      </g>
+      <defs>
+        <radialGradient id={glow}>
+          <stop offset="0" stopColor={accent} stopOpacity="0.55" />
+          <stop offset="1" stopColor={accent} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <path
+        d="M231 668L231 355L418 668L418 355M418 355L512 512L603 355L697 512L793 355L793 668M425 518L512 665L606 515"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="14"
+        strokeLinejoin="round"
+      />
+      <circle cx="603" cy="355" r="52" fill={`url(#${glow})`} />
+      <circle data-logo-dot cx="603" cy="355" r="15" fill={accent} />
     </svg>
   );
 };
 
 NvmLogo.propTypes = {
-  className: PropTypes.string, // Validate the className prop
+  className: PropTypes.string,
 };
 
 export default NvmLogo;
