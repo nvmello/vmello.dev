@@ -14,10 +14,11 @@ test("logo is a single-color line mark with no accent dot", () => {
   assert.doesNotMatch(logo, /useColorContext/);
 });
 
-test("n, v and m are each drawn as their own path", () => {
-  for (const letter of ["n", "v", "m"]) {
-    assert.ok(logo.includes(`data-letter="${letter}"`), `missing ${letter}`);
-  }
+test("logo keeps the approved broken-line construction", () => {
+  // N stub foot and short stem, V's offset inner line, M's short inner stem.
+  assert.ok(logo.includes("M285 607L237 657V365L415 657V537"));
+  assert.ok(logo.includes("M432 367L511 555L590 367H656"));
+  assert.ok(logo.includes("L737 607V515"));
 });
 
 test("logo strokes follow the text color so it works in both themes", () => {
