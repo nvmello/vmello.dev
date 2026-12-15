@@ -6,21 +6,20 @@ import SocialLinks from "../util/SocialLinks";
 import NvmLogo from "./NvmLogo";
 import MusicHistory from "./MusicHistory";
 import WorkoutData from "./WorkoutData";
+import { pickActiveSection } from "../../utils/activeSection";
 
 const sections = [
   { id: "about", label: "About", icon: "user" },
   { id: "projects", label: "Projects", icon: "projects" },
 ];
 
-// The section crossing the upper third of the viewport is the current one.
+// The last section to reach the reading line near the top is the current one.
 const useActiveSection = () => {
   const [active, setActive] = useState(sections[0].id);
   useLenis(() => {
     const atEnd = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
-    const current = sections.filter(
-      ({ id }) => document.getElementById(id)?.getBoundingClientRect().top < window.innerHeight / 3,
-    );
-    setActive(atEnd ? sections.at(-1).id : (current.at(-1) ?? sections[0]).id);
+    const tops = sections.map(({ id }) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity);
+    setActive(sections[pickActiveSection(tops, { atEnd })].id);
   });
   return active;
 };
